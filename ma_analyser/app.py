@@ -14,8 +14,7 @@ st.set_page_config(
     page_icon =":shark:",
     layout ="centered",
 )
-def eps_change (premium_dec): #TODO replace this one with Illia's finance.py 
-    return 0.04 - 0.12 * premium_dec #this formula is FAKE 
+ #this formula is FAKE 
 
 # first titel and subtitel for steamlit
 st.title("Mergers and Acquisitions Analyser")
