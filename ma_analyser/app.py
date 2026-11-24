@@ -5,8 +5,9 @@
 
 Start with:  streamlit run app.py
 """
-# I used Anthropic Claude for helping with errors, difficulties with f-string, and streamlit cheat sheet for slider, selectbox, number_input
+# I used Anthropic Claude for helping with errors, structure, difficulties with f-string, and streamlit cheat sheet for slider, selectbox, number_input
 import streamlit as st
+import finance
 #i copied this one out of the lecture slides from rock, papers, scissors #what it does is you can chose your own title and like sign for your browser tap of your application.
 st.set_page_config(
     page_title ="Mergers and Acquisitions Analyser",
@@ -14,7 +15,7 @@ st.set_page_config(
     layout ="centered",
 )
 def eps_change (premium_dec): #TODO replace this one with Illia's finance.py 
-    return 0.04 - 0.12 * premium_dec #this formula is PRO FORMA
+    return 0.04 - 0.12 * premium_dec #this formula is FAKE 
 
 # first titel and subtitel for steamlit
 st.title("Mergers and Acquisitions Analyser")
@@ -41,20 +42,45 @@ tax_rate = st.sidebar.number_input ("Tax Rate (%)", 0.0 , 50.0, 20.0, step = 1.0
 tax_rate_dec = tax_rate/100
 synergy = st.sidebar.number_input ("Synergies per year (USD)", min_value = 0.0, value = 0.0)
 
+#help with structure and coding by Anthropic Claude 
+fake_companies = {"AAPL": {"name": "Apple","net_income": 1000,"shares": 500, "price": 40},
+"MSFT": {"name": "Microsoft","net_income": 200,"shares": 100, "price": 30},
+"GOOGL": {"name": "Google","net_income": 1250,"shares": 450, "price": 20},
+"AMZN": {"name": "Amazon","net_income": 1500,"shares": 700, "price": 25},
+"NVDA": {"name": "Nvidia","net_income": 750,"shares": 150, "price": 40}}
 
+#help by Anthropic Claude -> importing finance.py and helping me installing the variable of Illia into mine. (53-66)
+company_start_data = fake_companies[acquirer]
+company_end_data = fake_companies[target]
+
+
+deal_results = finance.analyse_deal(
+acquirer = company_start_data,
+target = company_end_data,
+premium = premium_dec,
+stock_share = stock_finance_dec,
+interest_rate = interest_rate_dec,
+tax_rate = tax_rate_dec,
+synergies = synergy)
+
+accretion = deal_results["accretion"]
+
+if accretion is None : 
+    st.warning ("No result: the acquirer's earnings are zero or negative")
+    st.stop()
 
 if acquirer == target: #if the same company is chosen twice, it shows a warning and will stop . 
     st.warning ("Please select another company for acquirer/target.")
     st.stop()
 
-eps_change_fornow = eps_change(premium_dec)
-
 st.write(f"{acquirer} acquires {target} with a {premium}% premium, "f"financed {stock_finance}% in stock and {cash_share}% in cash.") #help from Anthropic Claude for errors and the f-string #here i needed help as i said for the f-string but what it does is, that it takes acquirer/target and uses the chosen premium, stock_finance and cash_share and puts it into a sentence in the main area. 
 
-if eps_change_fornow >= 0: 
+if accretion >= 0: 
     result = "Accretive"
 else: 
     result = "Dilutive"
 
-st.metric ("EPS change", f"{eps_change_fornow * 100:+.2f}%") # needed help with f-string (Anthropic Claude)
-st.metric ("Deal Effect on EPS", result)
+st.metric ("EPS change", f"{accretion * 100:+.2f}%") # needed help with f-string and (:+.2f) (Anthropic Claude)
+st.metric ("Deal Effect on EPS", result)  
+
+

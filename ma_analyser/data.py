@@ -1,33 +1,71 @@
-# AI citation: file skeleton (function names, inputs, docstrings) generated with
-# Claude (Anthropic), 20.11.2026, prompted and reviewed by Laura Niklaus.
-"""Data & API module — owner: Noelle (& Illia).
+# AI citation: the structure of this file (function names, inputs, outputs and
+# the descriptions) was generated with Claude (Anthropic) on 20.11.2026 and
+# revised with Claude on 23.11.2026, prompted and reviewed by Laura Niklaus.
+# The code inside the functions is written by the owner of this file.
+"""Data module - owner: Noelle (& Illia).
 
-Fetches company figures from yfinance and saves/loads a CSV backup.
+How the data flows in our project:
+1. fetch_and_save_data() collects the figures via the yfinance API and saves
+   them in the file data/companies.csv. We run this once before the demo.
+2. All other functions only READ from data/companies.csv.
+
+Because of step 2 the app does not need an internet connection during the
+demo (team decision, 23.11.2026). Step 1 is the part that shows that our
+data comes from an API.
+
+Rules:
+- Percentages are decimals: 5 % = 0.05
+- All money amounts are in the same currency and unit (USD)
 """
 
 
-def get_company_data(ticker: str) -> dict:
+def fetch_and_save_data(tickers):
+    """Collect the figures of all companies via yfinance and save them as CSV.
+
+    Input:  tickers = list of ticker symbols, e.g. ["AAPL", "MSFT"]
+    Output: nothing is returned, the file data/companies.csv is written
+    """
+    # Add your code here
+
+
+def get_company_list():
+    """Return all available companies for the dropdown menus in app.py.
+
+    Output: list of dictionaries, one per company, e.g.
+            [{"ticker": "AAPL", "name": "Apple"}, {"ticker": "MSFT", "name": "Microsoft"}]
+    """
+    companies = None
+    # Add your code here (read data/companies.csv)
+
+    return companies
+
+
+def get_company_data(ticker):
     """Return the key figures of ONE company.
 
-    Input:  ticker, e.g. "NESN.SW"
-    Output: dict with exactly these keys:
-        {
-            "ticker": str,
-            "name": str,
-            "net_income": float,      # yearly net profit
-            "shares": float,          # number of shares outstanding
-            "price": float,           # current share price
-            "revenue_growth": float,  # e.g. 0.05 for 5 %
-            "profit_margin": float,   # e.g. 0.12 for 12 %
-        }
-    If yfinance fails (no internet / wrong ticker): load from data/companies.csv.
+    Input:  ticker = ticker symbol as a string, e.g. "AAPL"
+    Output: dictionary with exactly these keys:
+            "ticker"          ticker symbol
+            "name"            company name
+            "net_income"      yearly net profit
+            "shares"          number of shares outstanding
+            "price"           current share price
+            "revenue_growth"  e.g. 0.05 for 5 %
+            "profit_margin"   e.g. 0.12 for 12 %
     """
-    raise NotImplementedError("TODO Noelle")
+    company = None
+    # Add your code here (read data/companies.csv and pick the row of the ticker)
+
+    return company
 
 
 def get_training_data():
-    """Return a pandas DataFrame with 50-80 companies for the ML model.
+    """Return the data of 50-80 companies for training the ML model.
 
-    Columns: ticker, pe, revenue_growth, profit_margin
+    Output: pandas DataFrame with the columns
+            ticker, pe, revenue_growth, profit_margin
     """
-    raise NotImplementedError("TODO Noelle (week 2)")
+    training_data = None
+    # Add your code here
+
+    return training_data
