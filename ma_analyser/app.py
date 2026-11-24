@@ -14,7 +14,6 @@ st.set_page_config(
     page_icon =":shark:",
     layout ="centered",
 )
- #this formula is FAKE 
 
 # first titel and subtitel for steamlit
 st.title("Mergers and Acquisitions Analyser")
@@ -48,7 +47,7 @@ fake_companies = {"AAPL": {"name": "Apple","net_income": 1000,"shares": 500, "pr
 "AMZN": {"name": "Amazon","net_income": 1500,"shares": 700, "price": 25},
 "NVDA": {"name": "Nvidia","net_income": 750,"shares": 150, "price": 40}}
 
-#help by Anthropic Claude -> importing finance.py and helping me installing the variable of Illia into mine. (53-66)
+#help by Anthropic Claude -> importing finance.py and helping me installing the variable of Illia into mine.
 company_start_data = fake_companies[acquirer]
 company_end_data = fake_companies[target]
 
