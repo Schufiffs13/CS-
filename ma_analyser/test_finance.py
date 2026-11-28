@@ -3,6 +3,7 @@
 # Laura Niklaus. It uses the same test style as the course assignments
 # (unittest TestCase). All expected values were calculated by hand, the hand
 # calculations are written in the comments.
+# Reference: Anthropic (2026), Claude [Large language model], see README.md.
 """Automatic checks of the deal formulas in finance.py - owner: Laura.
 
 Run with:  python test_finance.py

@@ -1,5 +1,6 @@
 M&A ANALYSER - WHO WORKS ON WHICH FILE
 =======================================
+Status: 27.11.2026
 
 Each person has ONE file. The function names, inputs and outputs are already
 written in it, so that all parts fit together at the end.
@@ -15,9 +16,15 @@ app.py                   Flurin     The Streamlit interface (draft of 21.11.
 
 data.py                  Noelle     Collecting the data via yfinance, saving
                                     it as CSV, reading the CSV
+                                    (version of 27.11. with all four
+                                    functions is in this folder, the data
+                                    of 27.11. is in data/companies.csv)
 
 ml_model.py              Ivan       Training the regression and calculating
-                                    the fair P/E and fair share price
+test_ml.py                          the fair P/E and fair share price
+                                    (version of 27.11. is in this folder.
+                                    test_ml.py still looks for companies.csv
+                                    next to itself instead of in data/.)
 
 test_finance.py          Laura      Checks that the calculations are correct;
 README.md                           project description; Laura puts all files
@@ -41,6 +48,7 @@ RULES SO EVERYTHING FITS TOGETHER
 - Keep the function names, inputs and outputs as they are. If you need a
   change, tell Laura, so the README can be updated for everyone.
 - Percentages are always decimals: 30 % = 0.30
+- Money amounts are in US dollars (whole dollars, not millions).
 - The app reads the data only from data/companies.csv (not live).
 - The full list of functions is in README.md.
 
@@ -50,6 +58,9 @@ TESTS
 After a change in finance.py, run:   python test_finance.py
 "All tests passed" means the formulas still give the correct results.
 
+Status 27.11.: data.py, finance.py and ml_model.py work together (checked
+with all 60 companies). app.py does not call the other files yet.
+
 
 AI USE (needed for the submission)
 ----------------------------------
@@ -58,3 +69,7 @@ AI USE (needed for the submission)
 - AI only used to understand or
   to find errors                  -> no comment in the code, but tell Laura,
                                      it goes on the list of aids in the video
+
+This note was written with Claude (Anthropic) on 20.11., 23.11., 25.11. and
+27.11.2026, prompted and reviewed by Laura. See README.md, "Use of
+generative AI".

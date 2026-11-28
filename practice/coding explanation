@@ -1,0 +1,30 @@
+deal_results = finance.analyse_deal(
+    acquirer = company_start_data,
+    target = company_end_data,
+    premium = premium_dec,
+    stock_share = stock_finance_dec,
+    interest_rate = interest_rate_dec,
+    tax_rate = tax_rate_dec,
+    synergies = synergy_usd)
+
+-->"""Here the app calls Illia's function analyse_deal from finance.py, 
+which I imported at the top. I pass all user inputs as keyword arguments: 
+on the left are the names of his parameters, on the right my variables. 
+For example the cards of both companies, the premium as a decimal and the synergies in US dollars. 
+The function runs all calculation steps and returns one dictionary with the results, which I store in deal_results.
+ The app then just picks the values it needs from it"""
+
+if accretion is None:
+    st.warning("No result: the acquirer's earnings are zero or negative")
+    st.stop()
+-->"""accretion is the EPS change from Illia's calculation. If the acquirer has zero or negative earnings, 
+a percentage change makes no sense, so his function returns None. 
+This check catches that case: the app shows a warning and stops, so nothing wrong is displayed. 
+It has to come before the comparison with zero, because None can't be compared with a number."""
+
+company_start_data = fake_companies[acquirer]
+
+-->"""The variable acquirer only contains the ticker the user selected, for example "AAPL". 
+With the square brackets I look up this ticker in the dictionary fake_companies and get the company's data: 
+name, net income, shares and price. I need this because Illia's function calculates with these numbers, not with the ticker. 
+For now the data is a placeholder; later it will come from Noelle's CSV file. This is a dictionary lookup from week 4."""
