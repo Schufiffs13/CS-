@@ -3,7 +3,8 @@
 
 #I used Anthropic Claude for helping with errors, structure, difficulties with f-string, and streamlit cheat sheet for slider, selectbox, number_input, metric
 #i copied this one out of the lecture slides from rock, papers, scissors #what it does is you can chose your own title and like sign for your browser tap of your application.
-
+# AI usage: Claude (Anthropic) was used as a tutor while writing this file
+# (explanations of Python/Streamlit concepts, hints, help with error messages).
 
 import streamlit as st
 import finance
@@ -14,7 +15,7 @@ import data
 st.set_page_config(
     page_title ="Mergers and Acquisitions Analyser",
     page_icon =":shark:",
-    layout ="centered",
+    layout ="wide",
 )
 
 # first titel and subtitel for steamlit
@@ -28,8 +29,9 @@ and shows whether its current share price looks cheap or expensive.""") # Descri
 
 
 
-#List of the companies (placeholder until Data is ready)
+#List of the companies
 #list of the companies we are using for the app
+#help from Anthropic Claude with import data.py and help with organizing it.
 names = []
 name_to_ticker = {}
 for company in data.get_company_list():
@@ -54,6 +56,10 @@ tax_rate_dec = tax_rate/100
 synergy = st.sidebar.number_input ("Synergies per year (USD million)", min_value = 0.0, value = 0.0)
 synergy_usd = synergy * 1000000 
 
+if acquirer == target: #if the same company is chosen twice, it shows a warning and will stop . 
+    st.warning ("Please select another company for acquirer/target.")
+    st.stop()
+
 #help by Anthropic Claude -> importing finance.py and helping me installing the variable of Illia into mine.
 company_start_data = data.get_company_data(acquirer)
 company_end_data = data.get_company_data(target)
@@ -74,9 +80,6 @@ if accretion is None :
     st.warning ("No result: the acquirer's earnings are zero or negative")
     st.stop()
 
-if acquirer == target: #if the same company is chosen twice, it shows a warning and will stop . 
-    st.warning ("Please select another company for acquirer/target.")
-    st.stop()
 
 st.write(f"{acquirer_name} acquires {target_name} with a {premium}% premium, "f"financed {stock_finance}% in stock and {cash_share}% in cash.") #help from Anthropic Claude for errors and the f-string #here i needed help as i said for the f-string but what it does is, that it takes acquirer/target and uses the chosen premium, stock_finance and cash_share and puts it into a sentence in the main area. 
 
