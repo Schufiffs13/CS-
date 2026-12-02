@@ -1,8 +1,23 @@
 #I used Anthropic Claude for helping with errors, structure, difficulties with f-string, and streamlit cheat sheet for slider, selectbox, number_input, metric
-#i copied this one out of the lecture slides from rock, papers, scissors #what it does is you can chose your own title and like sign for your browser tap of your application.
 # AI usage: Claude (Anthropic) was used as a tutor while writing this file
 # (explanations of Python/Streamlit concepts, hints, help with error messages).
+# Written by Claude: the wording of some comments
 
+"""M&A Analyser - Streamlit interface (owner: Flurin).
+
+The app checks whether an acquisition increases (accretive) or decreases
+(dilutive) the acquirer's earnings per share (EPS). The user selects an
+acquirer, a target and the deal parameters in the sidebar. In addition, a
+machine learning model estimates the target's fair P/E and fair share price.
+
+Files used:
+- data.py (Noelle): company data from data/companies.csv and ML training
+  data from data/companies_extended.csv
+- finance.py (Illia): deal calculation, premium sensitivity, break-even premium
+- ml_model.py (Ivan): trains the regression model and estimates the fair value
+
+Start: open the ma_analyser folder in the terminal and run: streamlit run app.py
+"""
 import streamlit as st
 import finance
 import data 
@@ -23,7 +38,7 @@ st.write("""This application checks whether an acquisition increases or decrease
 then adjust the takeover premium and the financing mix. In addition, 
 a machine learning model estimates the target's fair price-to-earnings ratio (P/E) 
 and shows whether its current share price looks cheap or expensive.""") # Description of the app what it does
-
+st.caption("Data: Yahoo Finance via the yfinance API. The company data set includes 60 companies and is dated 27.11.2026. The ML training data set comprises 455 S&P 500 companies and is dated 01.12.2026.")
 
 
 
@@ -39,7 +54,7 @@ for company in data.get_company_list():
     name_to_ticker[company["name"]] = company["ticker"]
 
 st.sidebar.header("Deal parameters") # Title for the sidebar 
-acquirer_name = st.sidebar.selectbox ("Acquirer", names) #help with structure and this line of code #here is a selectbox for all the companies named in the list so you can choose one for an acquirer and one for a target.
+acquirer_name = st.sidebar.selectbox ("Acquirer", names) #help with structure and this line of code by Anthropic Claude #here is a selectbox for all the companies named in the list so you can choose one for an acquirer and one for a target.
 acquirer = name_to_ticker[acquirer_name] # translate the chosen name into the ticker (data.py needs the ticker)
 
 target_name = st.sidebar.selectbox ("Target", names, index = 1) #help for index by Anthropic Claude -->  Target starts with the 2nd company, so the default is not the same as the acquirer
@@ -122,7 +137,7 @@ sensitivity["EPS change (%)"] = sensitivity["accretion"]* 100
 
 st.line_chart(sensitivity, x = "Premium (%)", y = "EPS change (%)")
 
-#break-even premium for finance.py: highest premium where the deal is not dilutive. 
+#break-even premium from Illia's finance.py: highest premium where the deal is not dilutive. 
 break_even = finance.break_even_premium(
 acquirer = company_start_data,
 target = company_end_data,
@@ -138,6 +153,7 @@ elif break_even == 1.0:
 else: 
     st.metric("Break-even premium", f"{break_even * 100:.1f}%")
 
+#suggestion by Anthropic Claude for visability of the numbers in Calculation step by step
 st.subheader("Calculation step by step")
 calculation = {"Offer price per share (USD)": f"{deal_results['offer_price']:,.2f}",
                "Purchase price (USD bn)": f"{deal_results['purchase_price']/ 1000000000:,.1f}",
@@ -153,9 +169,9 @@ calculation = {"Offer price per share (USD)": f"{deal_results['offer_price']:,.2
 st.table(calculation)
 
 
-# Fair value of the target with ml_model.py:
-# train_model learns P/E from revenue growth and profit margin,
-# fair_value returns the fair P/E and fair price (ValueError if EPS or P/E <= 0).
+# Fair value of the target with Ivan's ml_model.py:
+# train_model learns P/E from revenue growth, profit margin and sector
+# fair_value returns the fair P/E and fair price (ValueError if data is missing or EPS or P/E <= 0).
 # Structure with try/except explained by Anthropic Claude.
 st.subheader("Fair value of the target (machine learning)")
 training_data = data.get_training_data()
@@ -174,7 +190,15 @@ try:
     else: 
         st.write("Share looks expensive (overvalued)")
 
+    #compare the offer price (price + premium) with the model's fair price
+    offer_price = deal_results['offer_price']
+    st.metric("Offer price (USD)", f"{offer_price:,.2f}")
+    if fair_price > offer_price: 
+        st.write("The buyer pays less than the model's fair value.")
+    else: 
+        st.write("The buyer pays more than the model's fair value.")
 except ValueError:
-    st.warning("No fair value possible: the target's EPS or the estimated P/E is zero or negative.")
+        st.warning("No fair value possible: data is missing, or the target's EPS or the estimated P/E is zero or negative.")
 
+# Caption text written by Anthropic Claude
 st.caption(f"Model quality (R²): {r2:,.2f}  (1 = the model explains P/E perfectly, 0 or below = it explains nothing).")

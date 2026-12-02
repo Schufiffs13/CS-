@@ -140,6 +140,7 @@ def get_company_data(ticker):
     Output: dictionary with exactly these keys:
             "ticker"          ticker symbol
             "name"            company name
+            "sector"          company sector
             "net_income"      yearly net profit
             "shares"          number of shares outstanding
             "price"           current share price
@@ -157,6 +158,7 @@ def get_company_data(ticker):
     company = {
         "ticker": row["ticker"],
         "name": row["name"],
+        "sector": row["sector"],
         "net_income": float(row["net_income"]),
         "shares": float(row["shares"]),
         "price": float(row["price"]),
@@ -171,12 +173,12 @@ def get_training_data():
     """Return the data of 50-80 companies for training the ML model.
 
     Output: pandas DataFrame with the columns
-            ticker, pe, revenue_growth, profit_margin
+            ticker, sector, pe, revenue_growth, profit_margin
     """
-    df = pd.read_csv(CSV_FILE)
+    df = pd.read_csv("data/companies_extended.csv")  # larger dataset for training
 
-    # usable companies only, and only the four columns (Lecture 8)
+    # usable companies only, and only the five columns (Lecture 8)
     training_data = df[df["usable_for_ml"]]
-    training_data = training_data[["ticker", "pe", "revenue_growth", "profit_margin"]]
+    training_data = training_data[["ticker", "sector", "pe", "revenue_growth", "profit_margin"]]
 
     return training_data
